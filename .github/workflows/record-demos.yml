@@ -26,7 +26,8 @@ jobs:
       - run: |
           mkdir -p demo-mp4
           for f in demo-videos/*.webm; do
-            ffmpeg -hide_banner -loglevel error -i "$f" -c:v libx264 -pix_fmt yuv420p -crf 24 -movflags +faststart -an "demo-mp4/$(basename "${f%.webm}").mp4"
+            stem="$(basename "${f%.webm}")"
+            ffmpeg -hide_banner -loglevel error -loop 1 -framerate 25 -t 2.6 -i "demo-title-cards/$stem.png" -i "$f" -filter_complex "[0:v]scale=1280:720,setsar=1,fps=25,format=yuv420p[a];[1:v]scale=1280:720,setsar=1,fps=25,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[out]" -map "[out]" -c:v libx264 -pix_fmt yuv420p -crf 24 -movflags +faststart -an "demo-mp4/$stem.mp4"
           done
           for f in demo-mp4/*.mp4; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
       - uses: actions/upload-artifact@v4
