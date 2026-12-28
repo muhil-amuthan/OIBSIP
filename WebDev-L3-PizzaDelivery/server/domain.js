@@ -1,0 +1,14 @@
+import { createHmac, timingSafeEqual, createHash, randomBytes } from 'node:crypto';
+export const GROUPS={base:[['thin','Thin crust',9900],['classic','Classic',11900],['pan','Pan',13900],['wholewheat','Whole wheat',14900],['multigrain','Multigrain',15900]],sauce:[['tomato','Tomato basil',0],['spicy','Spicy tomato',1000],['garlic','Garlic cream',1500],['pesto','Pesto',2000],['bbq','Smoky BBQ',1500]],cheese:[['mozzarella','Mozzarella',3900],['cheddar','Cheddar',4900],['vegan','Plant-based cheese',5900]],vegetables:[['onion','Onion',1000],['capsicum','Capsicum',1500],['corn','Sweet corn',1500],['mushroom','Mushroom',2000],['olive','Olive',2000],['tomato','Tomato',1000]]};
+export const catalog=Object.entries(GROUPS).flatMap(([group,items])=>items.map(([id,name,price])=>({id:group+':'+id,group,name,price})));
+export const VARIETIES=[{name:'Garden Classic',base:'base:classic',sauce:'sauce:tomato',cheese:'cheese:mozzarella',vegetables:['vegetables:capsicum','vegetables:onion']},{name:'Smoky Pan',base:'base:pan',sauce:'sauce:bbq',cheese:'cheese:cheddar',vegetables:['vegetables:corn','vegetables:mushroom']},{name:'Green Harvest',base:'base:wholewheat',sauce:'sauce:pesto',cheese:'cheese:vegan',vegetables:['vegetables:olive','vegetables:capsicum']}];
+export function priceOrder(input){if(!input||!['base','sauce','cheese'].every(g=>typeof input[g]==='string'&&catalog.some(i=>i.group===g&&i.id===input[g])))throw Error('Choose a base, sauce and cheese.');const veg=input.vegetables;if(!Array.isArray(veg)||veg.length>GROUPS.vegetables.length||new Set(veg).size!==veg.length||!veg.every(v=>catalog.some(i=>i.group==='vegetables'&&i.id===v)))throw Error('Invalid vegetables.');const items=[input.base,input.sauce,input.cheese,...veg].map(id=>catalog.find(i=>i.id===id));return {items,amount:items.reduce((sum,i)=>sum+i.price,0),selection:{base:input.base,sauce:input.sauce,cheese:input.cheese,vegetables:veg}};}
+export const statuses=['Order Received','In Kitchen','Sent to Delivery'];
+export function validTransition(from,to){return statuses.indexOf(from)>=0&&statuses.indexOf(to)===statuses.indexOf(from)+1;}
+export function paymentSignature(orderId,paymentId,secret){return createHmac('sha256',secret).update(orderId+'|'+paymentId).digest('hex');}
+export function validSignature(orderId,paymentId,signature,secret){if(typeof signature!=='string'||!/^([a-f0-9]{64})$/i.test(signature))return false;return timingSafeEqual(Buffer.from(paymentSignature(orderId,paymentId,secret),'hex'),Buffer.from(signature,'hex'));}
+export const tokenDigest=t=>createHash('sha256').update(t).digest('hex');
+export const newToken=()=>randomBytes(32).toString('hex');
+export const validPassword=p=>typeof p==='string'&&p.length>=8&&p.length<=72&&/[0-9]/.test(p);
+export const normalizeEmail=e=>typeof e==='string'?e.trim().toLowerCase():'';
+export const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)&&e.length<=254;
