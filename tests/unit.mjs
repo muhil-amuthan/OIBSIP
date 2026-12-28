@@ -1,0 +1,16 @@
+import { convert } from '../WebDev-L1-TemperatureConverter/app.js';
+import { calculate } from '../WebDev-L2-Calculator/app.js';
+import assert from 'node:assert/strict';
+assert.deepEqual(convert('25','C'),{c:25,f:77,k:298.15});
+assert.equal(convert('0','K').c,-273.15);
+assert.equal(convert('32','F').c,0);
+assert.throws(()=>convert('-1','K'));
+assert.throws(()=>convert('abc','C'));
+assert.throws(()=>convert('','C'));
+assert.throws(()=>convert('1e999','C'));
+assert.equal(calculate('5+3×2'),11);
+assert.equal(calculate('1.5+2'),3.5);
+assert.throws(()=>calculate('8÷0'));
+assert.equal(calculate('−3+5'),2);
+assert.throws(()=>calculate('5+'));
+console.log('PASS 12 core function assertions');
