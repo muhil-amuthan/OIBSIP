@@ -15,3 +15,7 @@ From repository root, run `python3 -m http.server 8000`, then open `http://local
 
 
 See the root README for verification and submission status. This is an internship learning project, not a certified production service.
+
+## Browser test evidence
+
+[Desktop screenshot](screenshots/desktop.jpg) · [Mobile screenshot](screenshots/mobile.jpg) · [CI run](https://github.com/muhil-amuthan/OIBSIP/actions/runs/52208186233)
