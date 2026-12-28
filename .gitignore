@@ -6,3 +6,4 @@ server.log
 test-results/
 playwright-report/
 dist/
+public-demo/

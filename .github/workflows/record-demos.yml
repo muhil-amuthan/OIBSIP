@@ -1,0 +1,35 @@
+name: Record Level 1 and 2 demos
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/record-demos.mjs
+      - .github/workflows/record-demos.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > server.log 2>&1 &
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8123/ >/dev/null && break; sleep 1; done
+          node scripts/record-demos.mjs
+      - run: |
+          mkdir -p demo-mp4
+          for f in demo-videos/*.webm; do
+            ffmpeg -hide_banner -loglevel error -i "$f" -c:v libx264 -pix_fmt yuv420p -crf 24 -movflags +faststart -an "demo-mp4/$(basename "${f%.webm}").mp4"
+          done
+          for f in demo-mp4/*.mp4; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oibsip-demo-videos
+          path: demo-mp4/*.mp4
+          if-no-files-found: error
