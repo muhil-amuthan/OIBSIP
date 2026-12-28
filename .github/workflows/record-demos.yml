@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > server.log 2>&1 &
           for n in {1..20}; do curl -fsS http://127.0.0.1:8123/ >/dev/null && break; sleep 1; done
@@ -28,6 +29,12 @@ jobs:
             ffmpeg -hide_banner -loglevel error -i "$f" -c:v libx264 -pix_fmt yuv420p -crf 24 -movflags +faststart -an "demo-mp4/$(basename "${f%.webm}").mp4"
           done
           for f in demo-mp4/*.mp4; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: oibsip-raw-recordings
+          path: demo-videos/*.webm
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: oibsip-demo-videos
