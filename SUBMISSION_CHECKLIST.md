@@ -21,6 +21,7 @@ The supplied guide requires **one complete web level**; Level 1 (three) and Leve
 
 - [Level 1/2 browser test](https://github.com/muhil-amuthan/OIBSIP/actions/runs/52208186233)
 - [Level 3 integration and web regression](https://github.com/muhil-amuthan/OIBSIP/actions/runs/52209054678)
+- [Seven final MP4 demos (download Actions artifact)](https://github.com/muhil-amuthan/OIBSIP/actions/runs/52210855358/artifacts/18016077127) — title card and screen content visually checked; individual recordings 8–17 seconds. Review and explain them personally before submission.
 - [Individual demo recording workflow](https://github.com/muhil-amuthan/OIBSIP/actions/workflows/record-demos.yml)
 
 ## Before submitting
