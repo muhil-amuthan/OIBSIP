@@ -9,7 +9,7 @@ This workspace contains seven browser projects and one full-stack pizza ordering
 | Level | Project | What to explore |
 | --- | --- | --- |
 | 1 | [Landing page](WebDev-L1-LandingPage/) | Page layout and navigation |
-| 1 | [Portfolio](WebDev-L1-Portfolio/) | Static adaptation of the public content on my [current portfolio](https://muhil-dev.vercel.app/) |
+| 1 | [Real live portfolio](https://muhil-dev.vercel.app/) · [Internship HTML/CSS version](WebDev-L1-Portfolio/) | My original public portfolio is the main link; local source remains available for the internship task. |
 | 1 | [Temperature converter](WebDev-L1-TemperatureConverter/) | Numeric input and unit conversion |
 | 2 | [Calculator](WebDev-L2-Calculator/) | Arithmetic operations and display state |
 | 2 | [Tribute page](WebDev-L2-TributePage/) | Content structure and responsive presentation |
